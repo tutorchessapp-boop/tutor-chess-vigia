@@ -1,0 +1,46 @@
+name: Vigia do site
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # a cada 10 minutos (o GitHub às vezes atrasa alguns minutos)
+  workflow_dispatch: {}      # botão "Run workflow" para testar na hora
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar
+        run: npm install --no-audit --no-fund
+
+      # Memória entre uma rodada e outra (para não mandar e-mail repetido nem voltar versão em cascata)
+      - name: Lembrar a última rodada
+        uses: actions/cache/restore@v4
+        with:
+          path: estado.json
+          key: estado-${{ github.run_id }}
+          restore-keys: estado-
+
+      - name: Abrir o site como um aluno e corrigir se precisar
+        env:
+          SITE: https://tutorchess.com.br/
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          CF_CONTA: ${{ secrets.CF_CONTA }}
+        run: node vigia.mjs
+
+      - name: Guardar a memória
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: estado.json
+          key: estado-${{ github.run_id }}
