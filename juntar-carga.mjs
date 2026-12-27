@@ -24,5 +24,6 @@ for (const [d, g] of Object.entries(porDegrau).sort((a, b) => a[0] - b[0])) {
   md += `| ${l.usuarios} | ${l.pedidos} | ${l.porSegundo} | ${l.mediaMs} ms | ${l.p95Ms} ms | ${l.p99Ms} ms | ${l.erros} | ${JSON.stringify(l.codigos)} | ${l.cpuMedia}% / ${l.cpuMax}% | ${l.bandaMbit} Mbit/s | ${l.parou || 'não'} |\n`;
 }
 console.log(md);
-writeFileSync('resumo-carga.json', JSON.stringify(linhas, null, 2));
+writeFileSync('resumo-carga.json', JSON.stringify({ linhas, jobs: jobs.map((j) => ({ job: j.job, parou: j.parou, degraus: j.degraus.map(({ hist, ...r }) => r) })) }, null, 2));
+writeFileSync('resumo-carga.md', md);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
