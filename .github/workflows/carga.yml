@@ -1,0 +1,68 @@
+name: Teste de carga (so leitura)
+
+# Roda só quando alguém envia a branch "carga" ou clica em "Run workflow". Não mexe no site nem no vigia.
+on:
+  push:
+    branches: [carga]
+  workflow_dispatch: {}
+
+concurrency:
+  group: carga
+  cancel-in-progress: true
+
+jobs:
+  horario:
+    runs-on: ubuntu-latest
+    outputs:
+      inicio: ${{ steps.h.outputs.inicio }}
+    steps:
+      - id: h
+        # todos os jobs começam juntos, 3 minutos depois deste passo (tempo para os runners subirem)
+        run: echo "inicio=$(( ($(date +%s) + 180) * 1000 ))" >> "$GITHUB_OUTPUT"
+
+  carga:
+    needs: horario
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: true
+      matrix:
+        job: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Carga (250, 500, 750 e 1000 usuários no total, 3 min cada)
+        env:
+          JOB: ${{ matrix.job }}
+          INICIO: ${{ needs.horario.outputs.inicio }}
+          USUARIOS: "63,125,188,250"
+          SEGUNDOS: "180"
+          PAUSA: "20"
+        run: node carga.mjs
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carga-job-${{ matrix.job }}
+          path: carga-job-${{ matrix.job }}.json
+          if-no-files-found: ignore
+
+  juntar:
+    needs: carga
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          path: resultados
+      - run: node juntar-carga.mjs resultados
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resumo-carga
+          path: resumo-carga.json
