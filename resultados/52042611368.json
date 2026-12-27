@@ -1,0 +1,249 @@
+{
+  "linhas": [
+    {
+      "usuarios": 752,
+      "pedidos": 3838,
+      "porSegundo": 21.3,
+      "mediaMs": 2210,
+      "p95Ms": 11809,
+      "p99Ms": 15001,
+      "erros": 60,
+      "codigos": {
+        "200": 3778,
+        "500": 1,
+        "rede": 59
+      },
+      "cpuMedia": 3,
+      "cpuMax": 6,
+      "bandaMbit": 53,
+      "parou": "job 1: p95 acima de 2 s (10475 ms nos últimos 20 s); job 2: p95 acima de 2 s (5600 ms nos últimos 20 s); job 3: p95 acima de 2 s (5463 ms nos últimos 20 s); job 4: p95 acima de 2 s (9539 ms nos últimos 20 s)"
+    }
+  ],
+  "porDestino": [
+    {
+      "usuarios": 752,
+      "nome": "Cloudflare",
+      "destino": true,
+      "pedidos": 2339,
+      "p50Ms": 23,
+      "p95Ms": 72,
+      "p99Ms": 116,
+      "erros": 1,
+      "codigos": {
+        "200": 2338,
+        "500": 1
+      }
+    },
+    {
+      "usuarios": 752,
+      "nome": "Supabase",
+      "destino": true,
+      "pedidos": 1499,
+      "p50Ms": 5578,
+      "p95Ms": 14388,
+      "p99Ms": 15001,
+      "erros": 59,
+      "codigos": {
+        "200": 1440,
+        "rede": 59
+      }
+    },
+    {
+      "usuarios": 752,
+      "nome": "CSS (1x)",
+      "destino": false,
+      "pedidos": 752,
+      "p50Ms": 17,
+      "p95Ms": 43,
+      "p99Ms": 68,
+      "erros": 0,
+      "codigos": {
+        "200": 752
+      }
+    },
+    {
+      "usuarios": 752,
+      "nome": "JS principal (1x)",
+      "destino": false,
+      "pedidos": 752,
+      "p50Ms": 15,
+      "p95Ms": 42,
+      "p99Ms": 156,
+      "erros": 0,
+      "codigos": {
+        "200": 752
+      }
+    },
+    {
+      "usuarios": 752,
+      "nome": "manifest",
+      "destino": false,
+      "pedidos": 492,
+      "p50Ms": 44,
+      "p95Ms": 78,
+      "p99Ms": 122,
+      "erros": 1,
+      "codigos": {
+        "200": 491,
+        "500": 1
+      }
+    },
+    {
+      "usuarios": 752,
+      "nome": "pagina inicial",
+      "destino": false,
+      "pedidos": 343,
+      "p50Ms": 52,
+      "p95Ms": 94,
+      "p99Ms": 112,
+      "erros": 0,
+      "codigos": {
+        "200": 343
+      }
+    },
+    {
+      "usuarios": 752,
+      "nome": "supabase auth/health",
+      "destino": false,
+      "pedidos": 652,
+      "p50Ms": 6482,
+      "p95Ms": 12405,
+      "p99Ms": 13563,
+      "erros": 0,
+      "codigos": {
+        "200": 652
+      }
+    },
+    {
+      "usuarios": 752,
+      "nome": "supabase auth/settings",
+      "destino": false,
+      "pedidos": 443,
+      "p50Ms": 2024,
+      "p95Ms": 11456,
+      "p99Ms": 14252,
+      "erros": 1,
+      "codigos": {
+        "200": 442,
+        "rede": 1
+      }
+    },
+    {
+      "usuarios": 752,
+      "nome": "supabase rpc",
+      "destino": false,
+      "pedidos": 404,
+      "p50Ms": 7646,
+      "p95Ms": 15001,
+      "p99Ms": 15002,
+      "erros": 58,
+      "codigos": {
+        "200": 346,
+        "rede": 58
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "job": "1",
+      "parou": "p95 acima de 2 s (10475 ms nos últimos 20 s)",
+      "degraus": [
+        {
+          "degrau": 1,
+          "usuarios": 188,
+          "segundos": 180,
+          "pedidos": 939,
+          "mediaMs": 2254,
+          "p95Ms": 11943,
+          "p99Ms": 15001,
+          "erros": 20,
+          "desafios": 0,
+          "codigos": {
+            "200": 919,
+            "500": 1,
+            "rede": 19
+          },
+          "cpuRunnerMedia": 3,
+          "cpuRunnerMax": 5,
+          "bandaMediaMbit": 13.23,
+          "parouAqui": "p95 acima de 2 s (10475 ms nos últimos 20 s)"
+        }
+      ]
+    },
+    {
+      "job": "2",
+      "parou": "p95 acima de 2 s (5600 ms nos últimos 20 s)",
+      "degraus": [
+        {
+          "degrau": 1,
+          "usuarios": 188,
+          "segundos": 180,
+          "pedidos": 977,
+          "mediaMs": 2050,
+          "p95Ms": 11237,
+          "p99Ms": 14393,
+          "erros": 3,
+          "desafios": 0,
+          "codigos": {
+            "200": 974,
+            "rede": 3
+          },
+          "cpuRunnerMedia": 3,
+          "cpuRunnerMax": 5,
+          "bandaMediaMbit": 13.26,
+          "parouAqui": "p95 acima de 2 s (5600 ms nos últimos 20 s)"
+        }
+      ]
+    },
+    {
+      "job": "3",
+      "parou": "p95 acima de 2 s (5463 ms nos últimos 20 s)",
+      "degraus": [
+        {
+          "degrau": 1,
+          "usuarios": 188,
+          "segundos": 180,
+          "pedidos": 959,
+          "mediaMs": 2293,
+          "p95Ms": 12226,
+          "p99Ms": 15001,
+          "erros": 18,
+          "desafios": 0,
+          "codigos": {
+            "200": 941,
+            "rede": 18
+          },
+          "cpuRunnerMedia": 3,
+          "cpuRunnerMax": 6,
+          "bandaMediaMbit": 13.24,
+          "parouAqui": "p95 acima de 2 s (5463 ms nos últimos 20 s)"
+        }
+      ]
+    },
+    {
+      "job": "4",
+      "parou": "p95 acima de 2 s (9539 ms nos últimos 20 s)",
+      "degraus": [
+        {
+          "degrau": 1,
+          "usuarios": 188,
+          "segundos": 180,
+          "pedidos": 963,
+          "mediaMs": 2248,
+          "p95Ms": 12091,
+          "p99Ms": 15001,
+          "erros": 19,
+          "desafios": 0,
+          "codigos": {
+            "200": 944,
+            "rede": 19
+          },
+          "cpuRunnerMedia": 3,
+          "cpuRunnerMax": 6,
+          "bandaMediaMbit": 13.23,
+          "parouAqui": "p95 acima de 2 s (9539 ms nos últimos 20 s)"
+        }
+      ]
+    }
+  ]
+}
