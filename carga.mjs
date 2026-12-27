@@ -64,7 +64,7 @@ if (!isMainThread) {
     const n = USUARIOS[d];
     const inicio = INICIO + d * (SEGUNDOS + PAUSA) * 1000, fim = inicio + SEGUNDOS * 1000;
     console.log(`job ${JOB}: degrau ${d + 1} com ${n} usuários, começa em ${new Date(inicio).toISOString()}`);
-    const hist = {}, recentes = [], codigos = {}; let total = 0, bytes = 0, erros = 0, desafios = 0, soma = 0;
+    const hist = {}, recentes = [], codigos = {}, porAcao = {}; let total = 0, bytes = 0, erros = 0, desafios = 0, soma = 0;
     const workers = Array.from({ length: NUCLEOS }, (_, w) => new Worker(new URL(import.meta.url), { workerData: { usuarios: Math.floor(n / NUCLEOS) + (w < n % NUCLEOS ? 1 : 0), inicio, fim, js, css } }));
     const pararTodos = (motivo) => { parar ||= motivo; workers.forEach((x) => x.postMessage('parar')); };
     const acabou = workers.map((wk) => new Promise((res) => wk.on('message', (m) => {
@@ -73,6 +73,8 @@ if (!isMainThread) {
       for (const [acao, ms, cod, b, des] of m) {
         total++; soma += ms; bytes += b; hist[ms] = (hist[ms] ?? 0) + 1; recentes.push([agora, ms]); codigos[cod] = (codigos[cod] ?? 0) + 1;
         if (cod === 'rede' || cod >= 400) erros++;
+        const pa = (porAcao[acao] ??= { destino: acao.startsWith('supabase') ? 'Supabase' : 'Cloudflare', pedidos: 0, erros: 0, codigos: {}, hist: {} });
+        pa.pedidos++; pa.hist[ms] = (pa.hist[ms] ?? 0) + 1; pa.codigos[cod] = (pa.codigos[cod] ?? 0) + 1; if (cod === 'rede' || cod >= 400) pa.erros++;
         if (des) desafios++;
         if (cod === 429) pararTodos(`429 em ${acao}`);
       }
@@ -93,9 +95,9 @@ if (!isMainThread) {
     }, 5000);
     await Promise.all(acabou); clearInterval(vigia); await Promise.all(workers.map((x) => x.terminate()));
     const lista = Object.entries(hist).flatMap(([ms, q]) => Array(q).fill(Number(ms)));
-    saida.degraus.push({ degrau: d + 1, usuarios: n, segundos: SEGUNDOS, pedidos: total, mediaMs: Math.round(soma / (total || 1)), p95Ms: pct(lista, 0.95), p99Ms: pct(lista, 0.99), erros, desafios, codigos, hist,
+    saida.degraus.push({ degrau: d + 1, usuarios: n, segundos: SEGUNDOS, pedidos: total, mediaMs: Math.round(soma / (total || 1)), p95Ms: pct(lista, 0.95), p99Ms: pct(lista, 0.99), erros, desafios, codigos, hist, porAcao,
       cpuRunnerMedia: Math.round(cpu.reduce((s, x) => s + x, 0) / (cpu.length || 1)), cpuRunnerMax: Math.max(0, ...cpu), bandaMediaMbit: +(banda.reduce((s, x) => s + x, 0) / (banda.length || 1) / 1000).toFixed(2), parouAqui: parar || null });
-    const { hist: _h, ...resumo } = saida.degraus.at(-1);
+    const { hist: _h, porAcao: _p, ...resumo } = saida.degraus.at(-1);
     console.log(JSON.stringify(resumo));
   }
   saida.parou = parar || null;

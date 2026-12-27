@@ -38,11 +38,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Carga (250, 500, 750 e 1000 usuários no total, 3 min cada)
+      - name: Carga (750 e 1000 usuários no total, 3 min cada, tempos por destino)
         env:
           JOB: ${{ matrix.job }}
           INICIO: ${{ needs.horario.outputs.inicio }}
-          USUARIOS: "63,125,188,250"
+          USUARIOS: "188,250"
           SEGUNDOS: "180"
           PAUSA: "20"
         run: node carga.mjs
