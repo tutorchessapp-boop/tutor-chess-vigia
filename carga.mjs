@@ -25,6 +25,8 @@ if (!isMainThread) {
     { nome: 'supabase auth/settings', url: SUPA + '/auth/v1/settings', headers: sb },
     { nome: 'supabase rpc', url: SUPA + '/rest/v1/rpc/nome_usuario_disponivel', metodo: 'POST', headers: { ...sb, 'Content-Type': 'application/json' }, rpc: true },
   ];
+  // SO_CLOUDFLARE=1: não chama o Supabase (para medir só o site sem pesar no banco dos alunos)
+  if (process.env.SO_CLOUDFLARE === '1') PEQUENOS.splice(0, PEQUENOS.length, ...PEQUENOS.filter((x) => !x.nome.startsWith('supabase')));
   let lote = []; let parar = false;
   parentPort.on('message', (m) => { if (m === 'parar') parar = true; });
   const envio = setInterval(() => { if (lote.length) { parentPort.postMessage(lote); lote = []; } }, 1000);
